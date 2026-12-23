@@ -2,13 +2,14 @@
   box-sizing: border-box;
 }
 
-/* 画面の端を越えて引っ張れないようにする（雪の下や、上の赤の外が見えるのを防ぐ） */
+/* 左右には動かないようにする */
 html,
 body {
-  overscroll-behavior-y: none;
+  overscroll-behavior-x: none;
 }
 
 body {
+  overflow-x: hidden;
   margin: 0;
   background: #b4232a;
   color: #fbf6ea;
@@ -17,17 +18,24 @@ body {
   text-align: center;
 }
 
-/* それでも雪の下が見えるときのために、画面の下半分の奥を雪の色にしておく */
-body::before {
+/* 画面の端を越えて引っ張ったときに見える、ページの外側。上は水玉の包み紙（色は下のほうの「赤い水玉の包み紙」）、下は雪が続く */
+body::before,
+body::after {
   content: "";
   position: fixed;
   z-index: -1;
-  inset: 50% 0 -30vh;
+  inset: -60vh 0;
+  pointer-events: none;
+  will-change: transform; /* 画面の外にはみ出した部分も描いておく */
+}
+
+body::after {
+  top: 50%;
   background: #fffaf2;
 }
 
-.intro body::before {
-  display: none;
+.intro body::after {
+  display: none; /* 包みのときは、下も包み紙のまま */
 }
 
 /* 最初の画面と4つの問題。1つだけを見せる（js/pages.js） */
@@ -39,7 +47,9 @@ body::before {
   display: grid;
   place-items: center;
   padding: 24px;
-  box-shadow: inset 0 -4px #fffaf2; /* 雪の下の端に、背景の赤がにじまないようにする */
+  /* 一番下の端は雪の色だけにして、外側の雪との境目に赤い線が出ないようにする */
+  --edge: 4px;
+  box-shadow: inset 0 calc(var(--edge) * -1) #fffaf2;
 }
 
 .page[hidden] {
@@ -1007,11 +1017,22 @@ input {
 
 .home,
 .question,
-.paper {
+.paper,
+body::before {
   background:
     radial-gradient(circle, var(--dot, #cf4a45) 0 3px, transparent 3.5px) 0 0 / 44px 44px,
     radial-gradient(circle, var(--dot, #cf4a45) 0 3px, transparent 3.5px) 22px 22px / 44px 44px,
-    #b4232a;
+    linear-gradient(#b4232a, #b4232a) 0 0 / 100% calc(100% - var(--edge, 0px)) no-repeat;
+}
+
+/* ページの外側の水玉は、ページの中の水玉とつながるように、はみ出した分だけずらす */
+body::before {
+  --dot: #c03338;
+  background-position: 0 60vh, 22px calc(60vh + 22px), 0 0;
+}
+
+.intro body::before {
+  --dot: #cf4a45;
 }
 
 /* 入ったときの演出：左下と右下の絵が出てくる → リボンが揺れて待つ →（押すと）ほどける → 赤い包みが開く → 飾りと星が灯る → 文字が出る */
