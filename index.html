@@ -6,6 +6,9 @@
   <title>Merry Christmas</title>
   <meta name="description" content="Merry Christmas">
   <meta name="theme-color" content="#b4232a">
+  <link rel="icon" href="img/icon.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="img/icon-home.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200..900&family=Zen+Kaku+Gothic+New:wght@500;700&display=block">
@@ -51,11 +54,14 @@
   <div class="gifts" aria-hidden="true">
     <svg class="pile pile-left" viewBox="0 0 170 130">
       <defs>
-        <g id="gift-bow">
-          <path d="M0 1C-7-17-25-20-25-9-25 4-9 4 0 1Z"/>
-          <path d="M0 1C7-17 25-20 25-9 25 4 9 4 0 1Z"/>
-          <rect x="-5" y="-7" width="10" height="10" rx="3"/>
-        </g>
+        <!-- リボンの半分（左側）。もう半分は左右を反転して使う。結び目の中心が (60,34.5) -->
+        <path id="bow-tail" d="M53 36C48 50 38 62 23 71L37 73 41 84C53 73 60 58 62 42Z"/>
+        <path id="bow-loop" d="M57 29C46 15 26 3 13 4 3 5 1 17 2 31 3 46 6 57 15 58 28 58 46 49 57 40Z"/>
+        <g id="gift-bow"><g transform="translate(0 -4.5) scale(.46) translate(-60 -34.5)">
+          <use href="#bow-tail"/><use href="#bow-tail" transform="matrix(-1 0 0 1 120 0)"/>
+          <use href="#bow-loop"/><use href="#bow-loop" transform="matrix(-1 0 0 1 120 0)"/>
+          <rect x="49" y="22" width="22" height="25" rx="8"/>
+        </g></g>
       </defs>
         <g class="gift"><ellipse cx="46" cy="130" rx="49.6" ry="6.4" fill="#7a3b34" opacity=".22"/><rect x="6" y="26" width="80" height="104" rx="2" fill="#3f8f63"/><rect x="3" y="26" width="86" height="16" rx="3" fill="#56a87a"/><rect x="40" y="26" width="12" height="104" fill="#f4cf6b"/><use href="#gift-bow" transform="translate(46 26) scale(1.48)" fill="#f4cf6b"/></g>
         <g class="gift"><ellipse cx="107" cy="130" rx="35.96" ry="4.7" fill="#7a3b34" opacity=".22"/><rect x="78" y="84" width="58" height="46" rx="2" fill="#efe2c2"/><rect x="75" y="84" width="64" height="12" rx="3" fill="#fbf3dd"/><rect x="102.5" y="84" width="9" height="46" fill="#2f7d55"/><use href="#gift-bow" transform="translate(107 84) scale(1.07)" fill="#2f7d55"/></g>
@@ -88,20 +94,11 @@
     <span class="ribbon ribbon-right"></span>
     <span class="ribbon ribbon-top"></span>
     <span class="ribbon ribbon-bottom"></span>
-    <svg class="bow" viewBox="0 0 200 150">
-      <g class="tail">
-        <path d="M94 62C84 92 66 114 44 130l17 2 6 16C90 126 104 98 106 66Z" fill="#dcb04a"/>
-        <path d="M106 62c10 30 28 52 50 68l-17 2-6 16C110 126 96 98 94 66Z" fill="#e7be58"/>
-      </g>
-      <g class="loop">
-        <path d="M100 60C74 8 12 4 12 48c0 46 62 40 88 12Z" fill="#f4cf6b"/>
-        <path d="M90 58C72 32 34 24 34 48c0 24 36 24 56 10Z" fill="#c99a35"/>
-      </g>
-      <g class="loop">
-        <path d="M100 60c26-52 88-56 88-12 0 46-62 40-88 12Z" fill="#f4cf6b"/>
-        <path d="M110 58c18-26 56-34 56-10 0 24-36 24-56 10Z" fill="#c99a35"/>
-      </g>
-      <rect class="knot" x="85" y="43" width="30" height="34" rx="9" fill="#fbdf8f"/>
+    <svg class="bow" viewBox="0 0 200 150" fill="#f4cf6b">
+      <g class="tail"><g transform="translate(100 60) scale(1.58) translate(-60 -34.5)" fill="#dcb04a"><use href="#bow-tail"/><use href="#bow-tail" transform="matrix(-1 0 0 1 120 0)"/></g></g>
+      <g class="loop"><g transform="translate(100 60) scale(1.58) translate(-60 -34.5)"><use href="#bow-loop"/><path d="M56 30C46 25 36 23 25 24 36 26 46 29 55 33ZM56 38C47 39 38 42 29 47 40 45 49 43 57 40Z" fill="#dcb04a"/></g></g>
+      <g class="loop"><g transform="translate(100 60) scale(1.58) translate(-60 -34.5)"><g transform="matrix(-1 0 0 1 120 0)"><use href="#bow-loop"/><path d="M56 30C46 25 36 23 25 24 36 26 46 29 55 33ZM56 38C47 39 38 42 29 47 40 45 49 43 57 40Z" fill="#dcb04a"/></g></g></g>
+      <g class="knot"><g transform="translate(100 60) scale(1.58) translate(-60 -34.5)"><rect x="49" y="22" width="22" height="25" rx="8" stroke="#dcb04a" stroke-width="1.6"/></g></g>
     </svg>
   </div>
   <script src="js/progress.js"></script>
