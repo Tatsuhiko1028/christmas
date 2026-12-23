@@ -50,9 +50,9 @@
 
   // 問題ページで使うフォントを、最初の画面にいる間に読み込んでおく
   if (isHome && document.fonts) {
-    var kana = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん、。？1234";
+    var kana = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんが、。？1234";
     var katakana = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲンー";
-    var kanji = "目問題答準備中枕元置";
+    var kanji = "目問題答準備中枕元置時計海峡季節訪野生";
     ['900 1em "Noto Serif JP"', '500 1em "Zen Kaku Gothic New"'].forEach(function (font) {
       document.fonts.load(font, kana + katakana + kanji).catch(function () {});
     });

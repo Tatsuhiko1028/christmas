@@ -1,4 +1,4 @@
-// クロスワード。マスを押すと、そのことばのヒントが盤の上に出て、文字をマスに直接入れられる。
+// 問題ページのマス。マスを押すと、そのことばのヒントが盤の上に出て、文字をマスに直接入れられる。
 // 押したマスから書き始め、すでに埋まっているマスは飛ばす。
 // 打ち終わると、少しあとに、まだ埋まっていない次の列や行へ移る。
 // 入れた文字は覚えておく（正解かどうかは見ない）。
@@ -8,9 +8,11 @@
 // 番号だけの一番上の段と一番左の列も、画面には出さない。
 //   #  黒いマス　　.  文字のマス　　*1 *2 *3  答えの1〜3文字目のマス（上の四角と同じ色が付く）
 //   1  黒いマスの番号。数字はすぐ下から始まる「たて」、英字はすぐ右から始まる「よこ」。両方なら 4/A
-// ヒントは .clues（画面には出さない）に <li><b>番号</b>文</li> で書く
+// ヒントは .clues（画面には出さない）に <li><b>番号</b>文</li> で書く。
+// クロスワード（.crosses）のほかは、横1段だけの盤。小さい「ゃ」などもそのまま入る。
 (function () {
-  var KEY = "crossword";
+  var KEY = document.querySelector("[data-save]").getAttribute("data-save"); // 入れた文字を覚えておく名前
+  var keepsSmall = !document.querySelector(".crosses");
   var SMALL = "ぁぃぅぇぉっゃゅょゎ";
   var LARGE = "あいうえおつやゆよわ";
   var saved = {};
@@ -32,13 +34,13 @@
     } catch (e) {}
   }
 
-  // 盤に入れる文字にそろえる（カタカナはひらがなに、小さい文字は大きく）。漢字が混ざっていれば null
+  // 盤に入れる文字にそろえる（カタカナはひらがなに、クロスワードでは小さい文字を大きく）。漢字が混ざっていれば null
   function toLetters(text) {
     text = text
       .normalize("NFKC")
       .replace(/[a-z\s]/gi, "") // ローマ字入力の途中
-      .replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 96); })
-      .replace(/[ぁ-ゎ]/g, function (c) { return LARGE[SMALL.indexOf(c)] || c; });
+      .replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 96); });
+    if (!keepsSmall) text = text.replace(/[ぁ-ゎ]/g, function (c) { return LARGE[SMALL.indexOf(c)] || c; });
     return /[^ぁ-んー]/.test(text) ? null : text;
   }
 
@@ -93,6 +95,8 @@
     var element = word.slots[0].element;
     word.input.style.left = element.offsetLeft + "px";
     word.input.style.top = element.offsetTop + "px";
+    word.input.style.width = element.offsetWidth + "px";
+    word.input.style.height = element.offsetHeight + "px";
   }
 
   // 入力欄の文字をマスに入れる
@@ -184,6 +188,8 @@
         return cell;
       });
     });
+
+    board.style.setProperty("--columns", grid[0].length - 1);
 
     // マスを押しても入力欄から離れないようにする（キーボードが閉じるのを防ぐ）
     board.addEventListener("mousedown", function (e) { e.preventDefault(); });

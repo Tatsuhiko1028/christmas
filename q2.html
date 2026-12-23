@@ -15,19 +15,28 @@
     <p class="sentence">
       <a class="box" href="q1.html" aria-label="1つ目の問題"></a>に<a class="box" href="q2.html" aria-label="2つ目の問題" aria-current="page"></a>の<a class="box" href="q3.html" aria-label="3つ目の問題"></a>を<a class="box" href="q4.html" aria-label="4つ目の問題"></a>
     </p>
-    <label class="entry"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="equal" aria-hidden="true">＝</span><input class="answer" type="text" aria-label="答え（3文字）" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></label>
+    <div class="entry">
+      <p class="picked" aria-label="答え"><span class="color-1"></span><span class="color-2"></span><span class="color-3"></span></p>
+      <input class="answer" type="hidden">
+    </div>
     <h1>2つ目の問題</h1>
-    <section class="puzzle">
+    <section class="puzzle" data-save="choices">
       <p class="ask"><strong>枕元に置かれているものは？</strong></p>
       <ul class="choices">
         <li><span>①</span>トナカイ</li>
         <li><span>②</span>プレゼント</li>
         <li><span>③</span>くつした</li>
       </ul>
-      <p class="reply">問題の答えは<span class="dots" role="img" aria-label="〇〇〇〇（最初の3文字に色がついている）"><i></i><i></i><i></i><i class="off"></i></span>です。</p>
+      <div class="cross reply" data-grid="
+        #  #  #  #  #
+        A  *1  *2  *3  .">
+        <ul class="clues" hidden><li><b>A</b>問題の答えは</li></ul>
+        <span>です。</span>
+      </div>
     </section>
     <a class="back" href="./">もどる</a>
   </main>
   <script src="js/progress.js"></script>
+  <script src="js/crossword.js"></script>
 </body>
 </html>

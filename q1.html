@@ -15,14 +15,35 @@
     <p class="sentence">
       <a class="box" href="q1.html" aria-label="1つ目の問題" aria-current="page"></a>に<a class="box" href="q2.html" aria-label="2つ目の問題"></a>の<a class="box" href="q3.html" aria-label="3つ目の問題"></a>を<a class="box" href="q4.html" aria-label="4つ目の問題"></a>
     </p>
-    <label class="entry"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="equal" aria-hidden="true">＝</span><input class="answer" type="text" aria-label="答え（3文字）" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></label>
+    <div class="entry">
+      <p class="picked" aria-label="答え"><span class="color-1"></span><span class="color-2"></span><span class="color-3"></span></p>
+      <input class="answer" type="hidden">
+    </div>
     <h1>1つ目の問題</h1>
-    <section class="puzzle">
-      <!-- ここに問題を入れる -->
-      <p class="ask"><strong>この問題は準備中です。</strong></p>
+    <section class="puzzle" data-save="anagram">
+      <p class="ask"><strong>クリスマスの季節が訪れました</strong></p>
+      <div class="anagrams">
+        <p class="example"><span class="word">野生</span><span class="letters"><span>せ</span><span>い</span><span>や</span></span></p>
+        <div class="cross anagram" data-grid="
+          #  #  #  #
+          A  *1  .  .">
+          <ul class="clues" hidden><li><b>A</b>時計</li></ul>
+        </div>
+        <div class="cross anagram" data-grid="
+          #  #  #  #
+          A  .  *2  .">
+          <ul class="clues" hidden><li><b>A</b>スリー</li></ul>
+        </div>
+        <div class="cross anagram" data-grid="
+          #  #  #  #  #  #
+          A  *3  .  .  .  .">
+          <ul class="clues" hidden><li><b>A</b>海峡</li></ul>
+        </div>
+      </div>
     </section>
     <a class="back" href="./">もどる</a>
   </main>
   <script src="js/progress.js"></script>
+  <script src="js/crossword.js"></script>
 </body>
 </html>
