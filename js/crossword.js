@@ -1,6 +1,6 @@
 // 問題のマス（[data-save] ごとに動く）。マスを押すと、そのことばのヒントが盤の上に出て、文字をマスに直接入れられる。
 // 押したマスから書き始め、すでに埋まっているマスは飛ばす。
-// 打ち終わると、少しあとに、まだ埋まっていない次の列や行へ移る。
+// 打ち終わると、少しあとに、まだ埋まっていない次の列や行へ移る。全部埋まったら、画面の一番上へ戻る。
 // 入れた文字は覚えておく（正解かどうかは見ない）。
 // 色の付いたマスの文字は、そのまま上の答えになる。
 //
@@ -162,7 +162,9 @@ document.querySelectorAll("[data-save]").forEach(function (puzzle) {
     clearTimeout(timer);
     var next = findNext(word);
     if (!next) {
-      word.input.blur(); // 全部埋まったら、キーボードを閉じて盤を見せる
+      // 全部埋まったら、キーボードを閉じ、閉じ終わるころに一番上へ戻って答えを見せる
+      word.input.blur();
+      timer = setTimeout(function () { window.scrollTo({ top: 0, behavior: "smooth" }); }, 350);
       return;
     }
     lastPicked = null;
