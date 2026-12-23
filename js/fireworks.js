@@ -1,4 +1,4 @@
-// 4つ目の問題の背景。開いてしばらくすると、花火が上がり始める。
+// 4つ目の問題の背景。開いてしばらくすると、花火が上がり始める。ほかの画面へ移ると止める。
 // 端末で「視差効果を減らす」などを選んでいる人には出さない。
 (function () {
   var WAIT = 60; // 開いてから、最初の花火が上がるまでの秒数
@@ -6,7 +6,7 @@
 
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  var canvas, ctx, width, height, last;
+  var canvas, ctx, width, height, last, timer, frame;
   var rockets = []; // 上がっていく玉
   var sparks = []; // 開いたあとの火花
   var glows = []; // 開いた瞬間の明かり
@@ -137,18 +137,37 @@
     });
 
     ctx.globalAlpha = 1;
-    window.requestAnimationFrame(draw);
+    frame = window.requestAnimationFrame(draw);
   }
 
-  window.setTimeout(function () {
+  function begin() {
     canvas = document.createElement("canvas");
     canvas.className = "fireworks";
     canvas.setAttribute("aria-hidden", "true");
-    document.body.prepend(canvas);
+    document.getElementById("q4").prepend(canvas);
     ctx = canvas.getContext("2d");
     resize();
     window.addEventListener("resize", resize);
     last = performance.now();
-    window.requestAnimationFrame(draw);
-  }, WAIT * 1000);
+    frame = window.requestAnimationFrame(draw);
+  }
+
+  function stop() {
+    window.clearTimeout(timer);
+    if (!canvas) return;
+    window.cancelAnimationFrame(frame);
+    window.removeEventListener("resize", resize);
+    canvas.remove();
+    canvas = null;
+    rockets = [];
+    sparks = [];
+    glows = [];
+    untilNext = 0;
+  }
+
+  // js/pages.js が知らせる
+  document.addEventListener("pagechange", function (e) {
+    stop();
+    if (e.detail === "q4") timer = window.setTimeout(begin, WAIT * 1000);
+  });
 })();

@@ -15,63 +15,258 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/intro.js"></script>
 </head>
-<body class="home">
-  <main>
-    <div class="stage">
-      <svg class="tree" viewBox="0 0 120 150" aria-hidden="true">
+<body>
+  <div class="page home" data-title="Merry Christmas">
+    <main>
+      <div class="stage">
+        <svg class="tree" viewBox="0 0 120 150" aria-hidden="true">
+          <defs>
+            <radialGradient id="halo">
+              <stop offset="0" stop-color="#f4cf6b" stop-opacity=".75"/>
+              <stop offset="1" stop-color="#f4cf6b" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect class="trunk" x="53" y="122" width="14" height="22" fill="#5e3a22"/>
+          <path class="leaf leaf-3" d="M60 18 92 62H28Z" fill="#3f8f63"/>
+          <path class="leaf leaf-2" d="M60 46 100 94H20Z" fill="#358056"/>
+          <path class="leaf leaf-1" d="M60 76 110 126H10Z" fill="#2b6f49"/>
+          <circle class="halo" cx="60" cy="15" r="34" fill="url(#halo)"/>
+          <path class="star" d="m60 4 4.1 8.4 9.2 1.3-6.7 6.5 1.6 9.2-8.2-4.4-8.2 4.4 1.6-9.2-6.7-6.5 9.2-1.3Z" fill="#f4cf6b"/>
+          <g class="balls">
+            <circle cx="36" cy="114" r="4" fill="#e2574c"/>
+            <circle cx="84" cy="116" r="3.5" fill="#f4cf6b"/>
+            <circle cx="44" cy="86" r="3.5" fill="#f4cf6b"/>
+            <circle cx="78" cy="84" r="4" fill="#e2574c"/>
+            <circle cx="48" cy="54" r="4" fill="#e2574c"/>
+            <circle cx="70" cy="58" r="3.5" fill="#f4cf6b"/>
+          </g>
+        </svg>
+      </div>
+      <h1>Merry Christmas</h1>
+      <p class="sentence">
+        <a class="box next" href="#q1" aria-label="1つ目の問題"></a><span>に</span>
+        <a class="box" href="#q2" aria-label="2つ目の問題"></a><span>の</span>
+        <a class="box" href="#q3" aria-label="3つ目の問題"></a><span>を</span>
+        <a class="box" href="#q4" aria-label="4つ目の問題"></a>
+      </p>
+      <p class="wish">……すると、プレゼントがあるかも？</p>
+    </main>
+
+    <!-- 左下と右下のプレゼント -->
+    <div class="gifts" aria-hidden="true">
+      <svg class="pile pile-left" viewBox="0 0 170 130">
         <defs>
-          <radialGradient id="halo">
-            <stop offset="0" stop-color="#f4cf6b" stop-opacity=".75"/>
-            <stop offset="1" stop-color="#f4cf6b" stop-opacity="0"/>
-          </radialGradient>
+          <!-- リボンの半分（左側）。もう半分は左右を反転して使う。結び目の中心が (0,0) -->
+          <path id="bow-tail" d="M-10 2C-24 36-52 74-98 106L-73 107-64 132C-26 100 1 54 8 6Z"/>
+          <path id="bow-loop" d="M2-7C-18-30-56-43-80-35-97-29-99 22-84 30-62 39-20 27 2 8Z"/>
+          <g id="gift-bow"><g transform="translate(0 -3.5)">
+            <use href="#bow-tail" transform="scale(.24)"/><use href="#bow-tail" transform="scale(-.24 .24)"/>
+            <use href="#bow-loop" transform="scale(.27)"/><use href="#bow-loop" transform="scale(-.27 .27)"/>
+            <rect x="-5" y="-6" width="10" height="11.5" rx="3.6"/>
+          </g></g>
         </defs>
-        <rect class="trunk" x="53" y="122" width="14" height="22" fill="#5e3a22"/>
-        <path class="leaf leaf-3" d="M60 18 92 62H28Z" fill="#3f8f63"/>
-        <path class="leaf leaf-2" d="M60 46 100 94H20Z" fill="#358056"/>
-        <path class="leaf leaf-1" d="M60 76 110 126H10Z" fill="#2b6f49"/>
-        <circle class="halo" cx="60" cy="15" r="34" fill="url(#halo)"/>
-        <path class="star" d="m60 4 4.1 8.4 9.2 1.3-6.7 6.5 1.6 9.2-8.2-4.4-8.2 4.4 1.6-9.2-6.7-6.5 9.2-1.3Z" fill="#f4cf6b"/>
-        <g class="balls">
-          <circle cx="36" cy="114" r="4" fill="#e2574c"/>
-          <circle cx="84" cy="116" r="3.5" fill="#f4cf6b"/>
-          <circle cx="44" cy="86" r="3.5" fill="#f4cf6b"/>
-          <circle cx="78" cy="84" r="4" fill="#e2574c"/>
-          <circle cx="48" cy="54" r="4" fill="#e2574c"/>
-          <circle cx="70" cy="58" r="3.5" fill="#f4cf6b"/>
-        </g>
+          <g class="gift"><ellipse cx="46" cy="130" rx="49.6" ry="6.4" fill="#7a3b34" opacity=".22"/><rect x="6" y="26" width="80" height="104" rx="2" fill="#3f8f63"/><rect x="3" y="26" width="86" height="16" rx="3" fill="#56a87a"/><rect x="40" y="26" width="12" height="104" fill="#f4cf6b"/><use href="#gift-bow" transform="translate(46 26) scale(1.48)" fill="#f4cf6b"/></g>
+          <g class="gift"><ellipse cx="107" cy="130" rx="35.96" ry="4.7" fill="#7a3b34" opacity=".22"/><rect x="78" y="84" width="58" height="46" rx="2" fill="#efe2c2"/><rect x="75" y="84" width="64" height="12" rx="3" fill="#fbf3dd"/><rect x="102.5" y="84" width="9" height="46" fill="#2f7d55"/><use href="#gift-bow" transform="translate(107 84) scale(1.07)" fill="#2f7d55"/></g>
+          <g class="gift"><ellipse cx="145" cy="130" rx="13.64" ry="1.8" fill="#7a3b34" opacity=".22"/><rect x="134" y="109" width="22" height="21" rx="2" fill="#dba93c"/><rect x="131" y="109" width="28" height="6" rx="3" fill="#f4cf6b"/><rect x="143" y="109" width="4" height="21" fill="#2f7d55"/><use href="#gift-bow" transform="translate(145 109) scale(0.41)" fill="#2f7d55"/></g>
+      </svg>
+      <svg class="pile pile-right" viewBox="0 0 170 130">
+          <g class="gift"><ellipse cx="140" cy="130" rx="29.759999999999998" ry="3.9" fill="#7a3b34" opacity=".22"/><rect x="116" y="42" width="48" height="88" rx="2" fill="#3f8f63"/><rect x="113" y="42" width="54" height="10" rx="3" fill="#56a87a"/><rect x="136.5" y="42" width="7" height="88" fill="#fbf3dd"/><use href="#gift-bow" transform="translate(140 42) scale(0.89)" fill="#fbf3dd"/></g>
+          <g class="gift"><ellipse cx="81" cy="130" rx="53.32" ry="6.9" fill="#7a3b34" opacity=".22"/><rect x="38" y="72" width="86" height="58" rx="2" fill="#efe2c2"/><rect x="35" y="72" width="92" height="17" rx="3" fill="#fbf3dd"/><rect x="74.5" y="72" width="13" height="58" fill="#2f7d55"/><use href="#gift-bow" transform="translate(81 72) scale(1.59)" fill="#2f7d55"/></g>
+          <g class="gift"><ellipse cx="24" cy="130" rx="14.879999999999999" ry="1.9" fill="#7a3b34" opacity=".22"/><rect x="12" y="106" width="24" height="24" rx="2" fill="#dba93c"/><rect x="9" y="106" width="30" height="6" rx="3" fill="#f4cf6b"/><rect x="22" y="106" width="4" height="24" fill="#2f7d55"/><use href="#gift-bow" transform="translate(24 106) scale(0.44)" fill="#2f7d55"/></g>
       </svg>
     </div>
-    <h1>Merry Christmas</h1>
-    <p class="sentence">
-      <a class="box next" href="q1.html" aria-label="1つ目の問題"></a><span>に</span>
-      <a class="box" href="q2.html" aria-label="2つ目の問題"></a><span>の</span>
-      <a class="box" href="q3.html" aria-label="3つ目の問題"></a><span>を</span>
-      <a class="box" href="q4.html" aria-label="4つ目の問題"></a>
-    </p>
-  </main>
 
-  <!-- 左下と右下のプレゼント -->
-  <div class="gifts" aria-hidden="true">
-    <svg class="pile pile-left" viewBox="0 0 170 130">
-      <defs>
-        <!-- リボンの半分（左側）。もう半分は左右を反転して使う。結び目の中心が (60,34.5) -->
-        <path id="bow-tail" d="M53 36C48 50 38 62 23 71L37 73 41 84C53 73 60 58 62 42Z"/>
-        <path id="bow-loop" d="M57 29C46 15 26 3 13 4 3 5 1 17 2 31 3 46 6 57 15 58 28 58 46 49 57 40Z"/>
-        <g id="gift-bow"><g transform="translate(0 -4.5) scale(.46) translate(-60 -34.5)">
-          <use href="#bow-tail"/><use href="#bow-tail" transform="matrix(-1 0 0 1 120 0)"/>
-          <use href="#bow-loop"/><use href="#bow-loop" transform="matrix(-1 0 0 1 120 0)"/>
-          <rect x="49" y="22" width="22" height="25" rx="8"/>
-        </g></g>
-      </defs>
-        <g class="gift"><ellipse cx="46" cy="130" rx="49.6" ry="6.4" fill="#7a3b34" opacity=".22"/><rect x="6" y="26" width="80" height="104" rx="2" fill="#3f8f63"/><rect x="3" y="26" width="86" height="16" rx="3" fill="#56a87a"/><rect x="40" y="26" width="12" height="104" fill="#f4cf6b"/><use href="#gift-bow" transform="translate(46 26) scale(1.48)" fill="#f4cf6b"/></g>
-        <g class="gift"><ellipse cx="107" cy="130" rx="35.96" ry="4.7" fill="#7a3b34" opacity=".22"/><rect x="78" y="84" width="58" height="46" rx="2" fill="#efe2c2"/><rect x="75" y="84" width="64" height="12" rx="3" fill="#fbf3dd"/><rect x="102.5" y="84" width="9" height="46" fill="#2f7d55"/><use href="#gift-bow" transform="translate(107 84) scale(1.07)" fill="#2f7d55"/></g>
-        <g class="gift"><ellipse cx="145" cy="130" rx="13.64" ry="1.8" fill="#7a3b34" opacity=".22"/><rect x="134" y="109" width="22" height="21" rx="2" fill="#dba93c"/><rect x="131" y="109" width="28" height="6" rx="3" fill="#f4cf6b"/><rect x="143" y="109" width="4" height="21" fill="#2f7d55"/><use href="#gift-bow" transform="translate(145 109) scale(0.41)" fill="#2f7d55"/></g>
-    </svg>
-    <svg class="pile pile-right" viewBox="0 0 170 130">
-        <g class="gift"><ellipse cx="140" cy="130" rx="29.759999999999998" ry="3.9" fill="#7a3b34" opacity=".22"/><rect x="116" y="42" width="48" height="88" rx="2" fill="#3f8f63"/><rect x="113" y="42" width="54" height="10" rx="3" fill="#56a87a"/><rect x="136.5" y="42" width="7" height="88" fill="#fbf3dd"/><use href="#gift-bow" transform="translate(140 42) scale(0.89)" fill="#fbf3dd"/></g>
-        <g class="gift"><ellipse cx="81" cy="130" rx="53.32" ry="6.9" fill="#7a3b34" opacity=".22"/><rect x="38" y="72" width="86" height="58" rx="2" fill="#efe2c2"/><rect x="35" y="72" width="92" height="17" rx="3" fill="#fbf3dd"/><rect x="74.5" y="72" width="13" height="58" fill="#2f7d55"/><use href="#gift-bow" transform="translate(81 72) scale(1.59)" fill="#2f7d55"/></g>
-        <g class="gift"><ellipse cx="24" cy="130" rx="14.879999999999999" ry="1.9" fill="#7a3b34" opacity=".22"/><rect x="12" y="106" width="24" height="24" rx="2" fill="#dba93c"/><rect x="9" y="106" width="30" height="6" rx="3" fill="#f4cf6b"/><rect x="22" y="106" width="4" height="24" fill="#2f7d55"/><use href="#gift-bow" transform="translate(24 106) scale(0.44)" fill="#2f7d55"/></g>
-    </svg>
+  </div>
+
+  <div class="page question" id="q1" data-question="1" data-title="1つ目の問題" hidden>
+    <main>
+      <p class="sentence">
+        <a class="box" href="#q1" aria-label="1つ目の問題" aria-current="page"></a>に<a class="box" href="#q2" aria-label="2つ目の問題"></a>の<a class="box" href="#q3" aria-label="3つ目の問題"></a>を<a class="box" href="#q4" aria-label="4つ目の問題"></a>
+      </p>
+      <div class="entry">
+        <p class="picked" aria-label="答え"><span class="color-1"></span><span class="color-2"></span><span class="color-3"></span></p>
+        <input class="answer" type="hidden">
+      </div>
+      <h1>1つ目の問題</h1>
+      <section class="puzzle" data-save="anagram">
+        <p class="ask"><strong>クリスマスの季節が訪れました</strong></p>
+        <div class="anagrams">
+          <p class="example"><span class="word">野生</span><span class="letters"><span>せ</span><span>い</span><span>や</span></span></p>
+          <div class="cross anagram" data-grid="
+            #  #  #  #
+            A  *1  .  .">
+            <ul class="clues" hidden><li><b>A</b>時計</li></ul>
+          </div>
+          <div class="cross anagram" data-grid="
+            #  #  #  #
+            A  .  *2  .">
+            <ul class="clues" hidden><li><b>A</b>スリー</li></ul>
+          </div>
+          <div class="cross anagram" data-grid="
+            #  #  #  #  #  #
+            A  *3  .  .  .  .">
+            <ul class="clues" hidden><li><b>A</b>海峡</li></ul>
+          </div>
+        </div>
+      </section>
+      <a class="back" href="#">もどる</a>
+    </main>
+  </div>
+
+  <div class="page question" id="q2" data-question="2" data-title="2つ目の問題" hidden>
+    <main>
+      <p class="sentence">
+        <a class="box" href="#q1" aria-label="1つ目の問題"></a>に<a class="box" href="#q2" aria-label="2つ目の問題" aria-current="page"></a>の<a class="box" href="#q3" aria-label="3つ目の問題"></a>を<a class="box" href="#q4" aria-label="4つ目の問題"></a>
+      </p>
+      <div class="entry">
+        <p class="picked" aria-label="答え"><span class="color-1"></span><span class="color-2"></span><span class="color-3"></span></p>
+        <input class="answer" type="hidden">
+      </div>
+      <h1>2つ目の問題</h1>
+      <section class="puzzle" data-save="choices">
+        <p class="ask"><strong>枕元に置かれているものは？</strong></p>
+        <ul class="choices">
+          <li><span>①</span>トナカイ</li>
+          <li><span>②</span>プレゼント</li>
+          <li><span>③</span>くつした</li>
+        </ul>
+        <div class="cross reply" data-grid="
+          #  #  #  #  #
+          A  *1  *2  *3  .">
+          <ul class="clues" hidden><li><b>A</b>問題の答えは</li></ul>
+          <span>です。</span>
+        </div>
+      </section>
+      <a class="back" href="#">もどる</a>
+    </main>
+  </div>
+
+  <div class="page question" id="q3" data-question="3" data-title="3つ目の問題" hidden>
+    <main>
+      <p class="sentence">
+        <a class="box" href="#q1" aria-label="1つ目の問題"></a>に<a class="box" href="#q2" aria-label="2つ目の問題"></a>の<a class="box" href="#q3" aria-label="3つ目の問題" aria-current="page"></a>を<a class="box" href="#q4" aria-label="4つ目の問題"></a>
+      </p>
+      <div class="entry">
+        <p class="picked" aria-label="答え"><span class="color-1"></span><span class="color-2"></span><span class="color-3"></span></p>
+        <input class="answer" type="hidden">
+      </div>
+      <h1>3つ目の問題</h1>
+      <section class="puzzle" data-save="crossword">
+        <div class="crosses">
+        <div class="cross" data-grid="
+          #  #  2  #  #    5  6
+          #  1  .  3  4/A  .  .
+          B  .  .  .  .    .  .
+          C  .  .  .  .    .  *3
+          #  .  7  8  .    #  .
+          #  D  .  .  .    #  .
+          E  .  .  .  F    .  .">
+          <div class="clues" hidden>
+            <h2>たて</h2>
+            <ul>
+              <li><b>1</b>ちいさなきつねの妖怪</li>
+              <li><b>2</b>あなたの親友</li>
+              <li><b>3</b>刀もってる、昔の人</li>
+              <li><b>4</b>ないこと</li>
+              <li><b>5</b>人と共存する鴉の妖怪</li>
+              <li><b>6</b>いってはいけないこと　まとめ</li>
+              <li><b>7</b>@Kuwaka0_0</li>
+              <li><b>8</b>白く大きな花をもつ花 または 女性同士の恋愛</li>
+            </ul>
+            <h2>よこ</h2>
+            <ul>
+              <li><b>A</b>学校を守る小さな木</li>
+              <li><b>B</b>1000年生きてる狐の妖怪</li>
+              <li><b>C</b>いつかこれになりたい</li>
+              <li><b>D</b>いちばんはかないマスコット</li>
+              <li><b>E</b>高校生のときに同じクラスで、同窓会で再会して話かけてくれたけど、一番話たかったことは何も話せなかった女性</li>
+              <li><b>F</b>牛の妖怪</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cross" data-grid="
+          #  1  2    #    #    5  6
+          A  .  .    .    4/G  .  .
+          B  .  .    3/H  .    .  .
+          #  .  7/C  .    *2   .  .
+          D  .  .    .    .    8  #
+          #  E  .    .    I    .  *1
+          F  .  .    .    .    .  #">
+          <div class="clues" hidden>
+            <h2>たて</h2>
+            <ul>
+              <li><b>1</b>にこちゃんマークがトレードマークの女の子の苗字</li>
+              <li><b>2</b>九条清隆が粗目霧利の名前を呼ぶときの敬称</li>
+              <li><b>3</b>罪や汚れを災厄に移す</li>
+              <li><b>4</b>超高性能AI（俺の彼女）</li>
+              <li><b>5</b>お風呂で湯をくむためのもの</li>
+              <li><b>6</b>オッドアイが素敵な女の子</li>
+              <li><b>7</b>茄子のお花の女の子</li>
+              <li><b>8</b>正月について遊ぶもの</li>
+            </ul>
+            <h2>よこ</h2>
+            <ul>
+              <li><b>A</b>和菓子作りが得意な女の子</li>
+              <li><b>B</b>うゆうが粗目霧利の名前を呼ぶときの敬称</li>
+              <li><b>C</b>必ずみておくべき事をさす</li>
+              <li><b>D</b>ある短い間　すこしの間</li>
+              <li><b>E</b>すぐに絆創膏をはるべきこと</li>
+              <li><b>F</b>わしの大好物なのじゃ！</li>
+              <li><b>G</b>二次創作において、うゆうが地球で得た最初の名前</li>
+              <li><b>H</b>帰り際に文化祭の出し物の準備を一緒にしたんだけど、もうすぐ夏休みだからもう会えないことを寂しそうにしていたし、どこかで遊びに誘おうかな</li>
+              <li><b>I</b>うれしい</li>
+            </ul>
+          </div>
+        </div>
+        </div>
+      </section>
+      <a class="back" href="#">もどる</a>
+    </main>
+  </div>
+
+  <div class="page question" id="q4" data-question="4" data-title="4つ目の問題" hidden>
+    <main>
+      <p class="sentence">
+        <a class="box" href="#q1" aria-label="1つ目の問題"></a>に<a class="box" href="#q2" aria-label="2つ目の問題"></a>の<a class="box" href="#q3" aria-label="3つ目の問題"></a>を<a class="box" href="#q4" aria-label="4つ目の問題" aria-current="page"></a>
+      </p>
+      <div class="entry">
+        <p class="picked" aria-label="答え"><span class="color-1"></span><span class="color-2"></span><span class="color-3"></span></p>
+        <input class="answer" type="hidden">
+      </div>
+      <h1>4つ目の問題</h1>
+      <section class="puzzle" data-save="verse">
+        <div class="anagrams">
+          <p class="verse">さやへよは<br>きにをめたほ<br>せえのはらさんかど</p>
+          <div class="cross anagram" data-grid="
+            #  #  #  #
+            A  *1  *2  *3">
+            <ul class="clues" hidden><li><b>A</b>へつを</li></ul>
+          </div>
+        </div>
+      </section>
+      <a class="back" href="#">もどる</a>
+    </main>
+  </div>
+
+  <!-- 右上のメニュー（開け閉めは js/menu.js、音量は js/sound.js） -->
+  <div class="menu">
+    <button type="button" aria-label="メニュー" aria-expanded="false" aria-controls="menu"><span></span></button>
+    <div class="sheet" id="menu" hidden>
+      <label class="volume" data-level="1">
+        <span>音量</span>
+        <input type="range" min="0" max="100" step="5" value="50">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor" stroke-linejoin="round"/>
+          <path class="wave wave-1" d="M15.5 9.2a4 4 0 0 1 0 5.6"/>
+          <path class="wave wave-2" d="M18.2 6.5a7.8 7.8 0 0 1 0 11"/>
+          <path class="mute" d="m16 9.5 5 5m0-5-5 5"/>
+        </svg>
+      </label>
+      <p class="credit">
+        <span>音楽</span>
+        <span>Joy To The World<br>O Holy Night<br><a href="https://otologic.jp" target="_blank" rel="noopener">OtoLogic</a>（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a>）</span>
+      </p>
+    </div>
   </div>
 
   <!-- 入ったときの演出で使うプレゼントの包み -->
@@ -94,13 +289,32 @@
     <span class="ribbon ribbon-right"></span>
     <span class="ribbon ribbon-top"></span>
     <span class="ribbon ribbon-bottom"></span>
-    <svg class="bow" viewBox="0 0 200 150" fill="#f4cf6b">
-      <g class="tail"><g transform="translate(100 60) scale(1.58) translate(-60 -34.5)" fill="#dcb04a"><use href="#bow-tail"/><use href="#bow-tail" transform="matrix(-1 0 0 1 120 0)"/></g></g>
-      <g class="loop"><g transform="translate(100 60) scale(1.58) translate(-60 -34.5)"><use href="#bow-loop"/><path d="M56 30C46 25 36 23 25 24 36 26 46 29 55 33ZM56 38C47 39 38 42 29 47 40 45 49 43 57 40Z" fill="#dcb04a"/></g></g>
-      <g class="loop"><g transform="translate(100 60) scale(1.58) translate(-60 -34.5)"><g transform="matrix(-1 0 0 1 120 0)"><use href="#bow-loop"/><path d="M56 30C46 25 36 23 25 24 36 26 46 29 55 33ZM56 38C47 39 38 42 29 47 40 45 49 43 57 40Z" fill="#dcb04a"/></g></g></g>
-      <g class="knot"><g transform="translate(100 60) scale(1.58) translate(-60 -34.5)"><rect x="49" y="22" width="22" height="25" rx="8" stroke="#dcb04a" stroke-width="1.6"/></g></g>
+    <!-- 結び目の中心が (100,62)。左半分を描いて、右半分は左右を反転する -->
+    <svg class="bow" viewBox="0 0 200 200">
+      <defs>
+        <path id="bow-hole" d="M-12-4C-32-16-58-24-74-19-84-15-85 12-76 16-60 21-32 12-12 4Z"/>
+        <use id="bow-tails" href="#bow-tail" fill="#3f8f63"/>
+        <path id="bow-center" d="M-13 4C-14 50-24 94-47 133L-29 127-16 144C-3 108 3 60 4 4Z" fill="#dcb04a"/>
+        <g id="bow-loops">
+          <g transform="rotate(22) scale(.95)"><use href="#bow-loop" fill="#357f57"/><use href="#bow-hole" fill="#2a6646"/></g>
+          <g transform="rotate(-16) scale(1)"><use href="#bow-loop" fill="#3f8f63"/><use href="#bow-hole" fill="#2a6646"/></g>
+          <g transform="rotate(3) scale(.75)"><use href="#bow-loop" fill="#f4cf6b"/><use href="#bow-hole" fill="#dcb04a"/></g>
+        </g>
+      </defs>
+      <g class="tail"><g transform="translate(100 62) scale(.93)"><use href="#bow-tails"/><use href="#bow-tails" transform="scale(-1 1)"/><use href="#bow-center"/><use href="#bow-center" transform="scale(-1 1)"/></g></g>
+      <g class="loop"><g transform="translate(100 62) scale(.93)"><use href="#bow-loops"/></g></g>
+      <g class="loop"><g transform="translate(100 62) scale(-.93 .93)"><use href="#bow-loops"/></g></g>
+      <g class="knot"><g transform="translate(100 62) scale(.93)"><path d="M-13-10C-8-16 8-16 13-10 17-4 17 6 13 12 7 17-7 17-13 12-17 6-17-4-13-10Z" fill="#f4cf6b"/></g></g>
     </svg>
+    <span class="tap">Tap</span>
   </div>
+  <script src="js/answers.js"></script>
   <script src="js/progress.js"></script>
+  <script src="js/crossword.js"></script>
+  <script src="js/fireworks.js"></script>
+  <script src="js/finale.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/pages.js"></script>
 </body>
 </html>

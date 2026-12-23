@@ -1,4 +1,4 @@
-// 問題ページのマス。マスを押すと、そのことばのヒントが盤の上に出て、文字をマスに直接入れられる。
+// 問題のマス（[data-save] ごとに動く）。マスを押すと、そのことばのヒントが盤の上に出て、文字をマスに直接入れられる。
 // 押したマスから書き始め、すでに埋まっているマスは飛ばす。
 // 打ち終わると、少しあとに、まだ埋まっていない次の列や行へ移る。
 // 入れた文字は覚えておく（正解かどうかは見ない）。
@@ -10,9 +10,10 @@
 //   1  黒いマスの番号。数字はすぐ下から始まる「たて」、英字はすぐ右から始まる「よこ」。両方なら 4/A
 // ヒントは .clues（画面には出さない）に <li><b>番号</b>文</li> で書く。
 // クロスワード（.crosses）のほかは、横1段だけの盤。小さい「ゃ」などもそのまま入る。
-(function () {
-  var KEY = document.querySelector("[data-save]").getAttribute("data-save"); // 入れた文字を覚えておく名前
-  var keepsSmall = !document.querySelector(".crosses");
+document.querySelectorAll("[data-save]").forEach(function (puzzle) {
+  var KEY = puzzle.getAttribute("data-save"); // 入れた文字を覚えておく名前
+  var keepsSmall = !puzzle.querySelector(".crosses");
+  var page = puzzle.closest(".page");
   var SMALL = "ぁぃぅぇぉっゃゅょゎ";
   var LARGE = "あいうえおつやゆよわ";
   var saved = {};
@@ -53,11 +54,11 @@
 
   // 色の付いた3マスの文字を、上の四角に出す。そろったら答えとして js/progress.js が覚える
   function showAnswer() {
-    var input = document.querySelector(".answer");
+    var input = page.querySelector(".answer");
     var letters = ["1", "2", "3"].map(function (n) {
       return cells.filter(function (cell) { return cell.mark[1] === n; })[0].letter;
     });
-    document.querySelectorAll(".picked span").forEach(function (square, i) { square.textContent = letters[i]; });
+    page.querySelectorAll(".picked span").forEach(function (square, i) { square.textContent = letters[i]; });
     input.value = letters.every(Boolean) ? letters.join("") : "";
     input.dispatchEvent(new Event("input"));
   }
@@ -90,8 +91,13 @@
       word.slots = blanks;
     }
     word.text = "";
+    word.turn++;
     word.input.value = "";
-    // 変換の候補が近くに出るように、見えない入力欄を最初のマスに重ねる
+    place(word);
+  }
+
+  // 変換の候補が近くに出るように、見えない入力欄を最初のマスに重ねる
+  function place(word) {
     var element = word.slots[0].element;
     word.input.style.left = element.offsetLeft + "px";
     word.input.style.top = element.offsetTop + "px";
@@ -102,7 +108,23 @@
   // 入力欄の文字をマスに入れる
   function write(word) {
     var text = toLetters(word.input.value);
-    if (text === null) return; // 変換で漢字になっても、その前のひらがなを残す
+    if (text === null) readKanji(word); // 読みがわかるまでは、その前のひらがなを残す
+    else put(word, text);
+  }
+
+  // 予測変換などで漢字が入ったら、読みに直して入れる（読みは js/answers.js が知っている）
+  function readKanji(word) {
+    var turn = word.turn;
+    window.answerBook.read(word.input.value).then(function (reading) {
+      if (!reading || word !== active || word.turn !== turn) return; // 待っている間に、続きを打ったとき
+      put(word, toLetters(reading));
+      if (!word.composing) word.input.value = word.text;
+      wait(word, word.composing);
+    });
+  }
+
+  function put(word, text) {
+    if (text !== word.text) word.turn++;
     word.slots.slice(0, word.text.length).forEach(function (cell) { cell.letter = ""; });
     // 入りきらないときは、ことば全体を打ったとみなして、先頭から入れる
     while (text.length > word.slots.length && word.wider.length) word.slots = word.wider.shift();
@@ -203,7 +225,7 @@
 
     function addWord(label, y, x) {
       var across = /[A-Z]/.test(label);
-      var word = { sheet: sheet, cells: [] };
+      var word = { sheet: sheet, cells: [], turn: 0 }; // turn は、文字が変わるたびに増える
       // 「よこ」を上から、続けて「たて」を左から
       word.place = number * 10000 + (across ? y * 10 + x : 1000 + x * 10 + y);
       while (true) {
@@ -242,6 +264,7 @@
       });
       input.addEventListener("focus", function () {
         active = word;
+        place(word); // 画面に出ていない間は、位置を測れていない
         draw();
       });
       input.addEventListener("blur", function () { finish(word); });
@@ -319,7 +342,7 @@
     showAnswer();
   }
 
-  var sheets = Array.from(document.querySelectorAll(".cross")).map(setUp);
+  var sheets = Array.from(puzzle.querySelectorAll(".cross")).map(setUp);
   words.sort(function (a, b) { return a.place - b.place; });
   sheets.reverse().forEach(function (sheet) { sheet.select(sheet.first, null, false, false); });
-})();
+});
