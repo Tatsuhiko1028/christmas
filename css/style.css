@@ -656,7 +656,6 @@ p {
 }
 
 .panels {
-  scroll-margin-top: 8px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -664,6 +663,7 @@ p {
 }
 
 .panel {
+  scroll-margin-top: 8px;
   max-width: 420px;
   padding-bottom: 10px;
   font-size: 1rem;
@@ -673,6 +673,23 @@ p {
 
 .panel[hidden] {
   display: none;
+}
+
+/* 2枚が横に並ぶ画面では、一番長いヒントの高さをいつも取っておき、ヒントが変わっても盤が動かないようにする */
+@media (min-width: 740px) {
+  [data-save="crossword"] { padding: 12px 0 62px; } /* 短いヒントのときに、上下の余白が同じ広さに見える */
+
+  .crosses .panels {
+    display: grid;
+    justify-items: center;
+  }
+
+  .crosses .panel { grid-area: 1 / 1; }
+
+  .crosses .panel[hidden] {
+    display: block;
+    visibility: hidden;
+  }
 }
 
 .panel b {

@@ -313,14 +313,14 @@ document.querySelectorAll("[data-save]").forEach(function (puzzle) {
       draw();
       // ヒントの行数が変わっても、押したマスが指の下から動かないようにする
       window.scrollBy(0, board.getBoundingClientRect().top - top);
-      if (panels.getBoundingClientRect().top < 0) panels.scrollIntoView({ block: "start", behavior: "smooth" });
+      if (word.panel.getBoundingClientRect().top < 0) word.panel.scrollIntoView({ block: "start", behavior: "smooth" });
     }
 
     // ヒントか盤が画面からはみ出ていれば、見える位置に動かす
     function bring(behavior) {
       var height = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-      if (panels.getBoundingClientRect().top < 0 || board.getBoundingClientRect().bottom > height) {
-        panels.scrollIntoView({ block: "start", behavior: behavior });
+      if (current.panel.getBoundingClientRect().top < 0 || board.getBoundingClientRect().bottom > height) {
+        current.panel.scrollIntoView({ block: "start", behavior: behavior });
       }
     }
 
