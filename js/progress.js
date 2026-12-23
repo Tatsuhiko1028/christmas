@@ -2,7 +2,6 @@
 // 3文字埋まっていれば（正解かどうかは見ない）、左から見て最初の、まだ埋まっていない□を光らせる。
 (function () {
   var KEY = "answers";
-  var LENGTH = 3;
   var boxes = document.querySelectorAll(".box");
   var isHome = document.body.classList.contains("home");
   var current = document.body.getAttribute("data-question");
@@ -58,46 +57,22 @@
     });
   }
 
-  // 答えの入力欄
+  // 答え。色の付いたマスの文字が3つそろうと、js/crossword.js が入れる
   var input = document.querySelector(".answer");
   if (!input) return;
   var back = document.querySelector(".back");
 
-  function letters() {
-    return Array.from(input.value.replace(/\s/g, ""));
-  }
-
+  // 全部埋まったら「もどる」を光らせる
   function draw() {
-    // 埋まるまでは入力欄、埋まったら次の□、全部埋まったら「もどる」を光らせる
-    input.classList.toggle("next", !answers[current]);
     back.classList.toggle("next", !!answers[current] && !findNext());
   }
 
-  function change() {
-    var text = letters().slice(0, LENGTH);
-    // ローマ字入力の途中（「かきk」など）は、まだ埋まったことにしない
-    if (text.length === LENGTH && !/[a-zａ-ｚ]/i.test(text.join(""))) {
-      answers[current] = text.join("");
-    } else {
-      delete answers[current];
-    }
+  draw();
+  input.addEventListener("input", function () {
+    if (input.value) answers[current] = input.value;
+    else delete answers[current];
     save();
     update();
     draw();
-  }
-
-  function trim() {
-    var text = letters().slice(0, LENGTH).join("");
-    if (input.value !== text) input.value = text;
-    change();
-  }
-
-  input.value = answers[current] || "";
-  draw();
-  input.addEventListener("input", function (e) {
-    if (e.isComposing) change();
-    else trim();
   });
-  input.addEventListener("compositionend", trim);
-  input.addEventListener("blur", trim);
 })();

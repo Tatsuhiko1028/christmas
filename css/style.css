@@ -339,25 +339,6 @@ p {
   margin: 0;
 }
 
-/* 金色の丸＝上の欄に入れる文字、線だけの丸＝入れない文字 */
-.dots {
-  display: inline-flex;
-  gap: 5px;
-}
-
-.dots i {
-  width: clamp(20px, 6.9vw, 26px);
-  aspect-ratio: 1;
-  border: 2px solid #f4cf6b;
-  border-radius: 50%;
-  background: #f4cf6b;
-}
-
-.dots .off {
-  border-color: #fbf6ea;
-  background: none;
-}
-
 /* クロスワード（動きは js/crossword.js） */
 .cross {
   --ink: #3d0b10;
@@ -578,10 +559,15 @@ p {
   margin: 0;
 }
 
-/* 横1段のマスは、外側の角だけ丸くする（上の四角と同じ丸み） */
-.anagram .board,
-.reply .board,
+/* マスは、つながっていない外側の角だけ丸くする（上の四角と同じ丸み） */
+.board,
 .letters { border-radius: 5px; }
+
+/* クロスワード（6×6）の四隅 */
+.crosses .cell:nth-child(1) { border-top-left-radius: 4px; }
+.crosses .cell:nth-child(6) { border-top-right-radius: 4px; }
+.crosses .cell:nth-child(31) { border-bottom-left-radius: 4px; }
+.crosses .cell:nth-child(36) { border-bottom-right-radius: 4px; }
 
 .anagram .cell:first-of-type,
 .reply .cell:first-of-type { border-radius: 4px 0 0 4px; }
@@ -612,7 +598,29 @@ p {
 
 .letters span + span { border-left: 1px solid rgba(255, 255, 255, .6); }
 
-/* 答えの入力欄。どの問題でも、上から同じ位置に置く */
+/* 4つ目の問題の、3行の文 */
+.verse {
+  margin-bottom: 14px;
+  font-family: var(--mincho);
+  font-size: clamp(1.15rem, 5.6vw, 1.45rem);
+  font-weight: 900;
+  letter-spacing: .12em;
+  line-height: 1.7;
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* 4つ目の問題の花火（js/fireworks.js）。背景の模様の上、雪と文字の後ろ */
+.fireworks {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* 答え。どの問題でも、上から同じ位置に置く */
 .entry {
   display: flex;
   align-items: center;
@@ -624,57 +632,6 @@ p {
   background:
     url("../img/bow.svg") center bottom / 53px 38px no-repeat,
     linear-gradient(#f4cf6b, #f4cf6b) center bottom 21px / 100% 3px no-repeat;
-}
-
-.equal {
-  font-weight: 700;
-}
-
-.answer {
-  width: clamp(136px, 42vw, 172px);
-  height: 52px;
-  padding: 0 0 0 .3em; /* 字間のぶん右に寄るのを戻す */
-  border: 2px solid #f4cf6b;
-  border-radius: 5px;
-  background: rgb(251 246 234 / .1);
-  color: #fbf6ea;
-  font-family: var(--mincho);
-  font-size: 1.6rem;
-  font-weight: 900;
-  letter-spacing: .3em;
-  text-align: center;
-  caret-color: #ffe08a;
-}
-
-/* まだ埋まっていない入力欄は、メインページの□と同じ光り方で点滅する */
-.answer.next:not(:focus) {
-  background: rgb(255 214 110 / .3);
-  box-shadow:
-    0 0 6px 1px #fff0bd,
-    0 0 18px 5px rgb(255 214 110 / .75);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .answer.next:not(:focus) {
-    animation: answer-glow 2.2s ease-in-out infinite;
-  }
-}
-
-@keyframes answer-glow {
-  0%, 100% {
-    background: rgb(251 246 234 / .1);
-    box-shadow: 0 0 6px 1px rgb(255 240 189 / 0), 0 0 18px 5px rgb(255 214 110 / 0);
-  }
-  50% {
-    background: rgb(255 214 110 / .3);
-    box-shadow: 0 0 6px 1px #fff0bd, 0 0 18px 5px rgb(255 214 110 / .75);
-  }
-}
-
-.answer:focus {
-  outline: none;
-  border-color: #ffe08a;
-  background: rgb(255 214 110 / .22);
 }
 
 .back {
@@ -735,8 +692,6 @@ input {
     margin-top: 16px;
     padding-bottom: 52px;
   }
-
-  .answer { width: min(50vw, 210px); }
 
   .question h1 {
     padding: 6px 0 12px;

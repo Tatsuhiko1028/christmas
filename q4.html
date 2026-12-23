@@ -15,14 +15,25 @@
     <p class="sentence">
       <a class="box" href="q1.html" aria-label="1つ目の問題"></a>に<a class="box" href="q2.html" aria-label="2つ目の問題"></a>の<a class="box" href="q3.html" aria-label="3つ目の問題"></a>を<a class="box" href="q4.html" aria-label="4つ目の問題" aria-current="page"></a>
     </p>
-    <label class="entry"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="equal" aria-hidden="true">＝</span><input class="answer" type="text" aria-label="答え（3文字）" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></label>
+    <div class="entry">
+      <p class="picked" aria-label="答え"><span class="color-1"></span><span class="color-2"></span><span class="color-3"></span></p>
+      <input class="answer" type="hidden">
+    </div>
     <h1>4つ目の問題</h1>
-    <section class="puzzle">
-      <!-- ここに問題を入れる -->
-      <p class="ask"><strong>この問題は準備中です。</strong></p>
+    <section class="puzzle" data-save="verse">
+      <div class="anagrams">
+        <p class="verse">さやへよは<br>きにをめたほ<br>せえのはらさんかど</p>
+        <div class="cross anagram" data-grid="
+          #  #  #  #
+          A  *1  *2  *3">
+          <ul class="clues" hidden><li><b>A</b>へつを</li></ul>
+        </div>
+      </div>
     </section>
     <a class="back" href="./">もどる</a>
   </main>
   <script src="js/progress.js"></script>
+  <script src="js/crossword.js"></script>
+  <script src="js/fireworks.js"></script>
 </body>
 </html>
