@@ -55,8 +55,6 @@
     var letters = ["1", "2", "3"].map(function (n) {
       return cells.filter(function (cell) { return cell.mark[1] === n; })[0].letter;
     });
-    // 盤では大きく書く「っ」を、読みやすいように小さくする（先頭以外）
-    letters = letters.map(function (letter, i) { return i && letter === "つ" ? "っ" : letter; });
     document.querySelectorAll(".picked span").forEach(function (square, i) { square.textContent = letters[i]; });
     input.value = letters.every(Boolean) ? letters.join("") : "";
     input.dispatchEvent(new Event("input"));
