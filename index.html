@@ -16,7 +16,7 @@
   <script src="js/intro.js"></script>
 </head>
 <body>
-  <div class="page home" data-title="Merry Christmas">
+  <div class="page home">
     <main>
       <div class="stage">
         <svg class="tree" viewBox="0 0 120 150" aria-hidden="true">
@@ -78,7 +78,7 @@
 
   </div>
 
-  <div class="page question" id="q1" data-question="1" data-title="1つ目の問題" hidden>
+  <div class="page question" id="q1" data-question="1" hidden>
     <main>
       <p class="sentence">
         <a class="box" href="#q1" aria-label="1つ目の問題" aria-current="page"></a>に<a class="box" href="#q2" aria-label="2つ目の問題"></a>の<a class="box" href="#q3" aria-label="3つ目の問題"></a>を<a class="box" href="#q4" aria-label="4つ目の問題"></a>
@@ -87,8 +87,7 @@
         <p class="picked" aria-label="答え"><span class="color-1"></span><span class="color-2"></span><span class="color-3"></span></p>
         <input class="answer" type="hidden">
       </div>
-      <h1>1つ目の問題</h1>
-      <section class="puzzle" data-save="anagram">
+      <section class="puzzle" aria-label="1つ目の問題" data-save="anagram">
         <p class="ask"><strong>クリスマスの季節が訪れました</strong></p>
         <div class="anagrams">
           <p class="example"><span class="word">野生</span><span class="letters"><span>せ</span><span>い</span><span>や</span></span></p>
@@ -113,7 +112,7 @@
     </main>
   </div>
 
-  <div class="page question" id="q2" data-question="2" data-title="2つ目の問題" hidden>
+  <div class="page question" id="q2" data-question="2" hidden>
     <main>
       <p class="sentence">
         <a class="box" href="#q1" aria-label="1つ目の問題"></a>に<a class="box" href="#q2" aria-label="2つ目の問題" aria-current="page"></a>の<a class="box" href="#q3" aria-label="3つ目の問題"></a>を<a class="box" href="#q4" aria-label="4つ目の問題"></a>
@@ -122,8 +121,7 @@
         <p class="picked" aria-label="答え"><span class="color-1"></span><span class="color-2"></span><span class="color-3"></span></p>
         <input class="answer" type="hidden">
       </div>
-      <h1>2つ目の問題</h1>
-      <section class="puzzle" data-save="choices">
+      <section class="puzzle" aria-label="2つ目の問題" data-save="choices">
         <p class="ask"><strong>枕元に置かれているものは？</strong></p>
         <ul class="choices">
           <li><span>①</span>トナカイ</li>
@@ -141,7 +139,7 @@
     </main>
   </div>
 
-  <div class="page question" id="q3" data-question="3" data-title="3つ目の問題" hidden>
+  <div class="page question" id="q3" data-question="3" hidden>
     <main>
       <p class="sentence">
         <a class="box" href="#q1" aria-label="1つ目の問題"></a>に<a class="box" href="#q2" aria-label="2つ目の問題"></a>の<a class="box" href="#q3" aria-label="3つ目の問題" aria-current="page"></a>を<a class="box" href="#q4" aria-label="4つ目の問題"></a>
@@ -150,8 +148,7 @@
         <p class="picked" aria-label="答え"><span class="color-1"></span><span class="color-2"></span><span class="color-3"></span></p>
         <input class="answer" type="hidden">
       </div>
-      <h1>3つ目の問題</h1>
-      <section class="puzzle" data-save="crossword">
+      <section class="puzzle" aria-label="3つ目の問題" data-save="crossword">
         <div class="crosses">
         <div class="cross" data-grid="
           #  #  2  #  #    5  6
@@ -224,7 +221,7 @@
     </main>
   </div>
 
-  <div class="page question" id="q4" data-question="4" data-title="4つ目の問題" hidden>
+  <div class="page question" id="q4" data-question="4" hidden>
     <main>
       <p class="sentence">
         <a class="box" href="#q1" aria-label="1つ目の問題"></a>に<a class="box" href="#q2" aria-label="2つ目の問題"></a>の<a class="box" href="#q3" aria-label="3つ目の問題"></a>を<a class="box" href="#q4" aria-label="4つ目の問題" aria-current="page"></a>
@@ -233,8 +230,7 @@
         <p class="picked" aria-label="答え"><span class="color-1"></span><span class="color-2"></span><span class="color-3"></span></p>
         <input class="answer" type="hidden">
       </div>
-      <h1>4つ目の問題</h1>
-      <section class="puzzle" data-save="verse">
+      <section class="puzzle" aria-label="4つ目の問題" data-save="verse">
         <div class="anagrams">
           <p class="verse">さやへよは<br>きにをめたほ<br>せえのはらさんかど</p>
           <div class="cross anagram" data-grid="

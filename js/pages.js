@@ -11,7 +11,6 @@
   function swap() {
     var current = find();
     pages.forEach(function (page) { page.hidden = page !== current; });
-    document.title = current.getAttribute("data-title");
     window.scrollTo(0, 0);
   }
 
