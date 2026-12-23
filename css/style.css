@@ -3,7 +3,8 @@
 }
 
 /* 画面の端を越えて引っ張れないようにする（雪の下や、上の赤の外が見えるのを防ぐ） */
-html {
+html,
+body {
   overscroll-behavior-y: none;
 }
 
